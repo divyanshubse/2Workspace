@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: WELCOME-MS
+  boot: #specify admin server url where it run
+    admin:
+      client:
+        url: http://localhost:1111/
+#enable actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

@@ -1,0 +1,54 @@
+package linked.list;
+
+class Node{
+	
+	int data;
+	Node next;
+	
+	Node() {
+		this.data=data;
+	}
+}
+
+class SinglyLL {
+
+	Node head;
+	
+	SinglyLL() {
+		head=null;
+	}
+	
+	public static void main(String[] args) {
+		SinglyLL sl = new SinglyLL();
+		sl.addFirst(10);
+		sl.display();
+	}
+	
+	void addFirst(int data) {
+		Node node = new Node();
+		System.out.println(node);
+		node.next=head;
+		System.out.println(node.next);
+		node=head;
+		System.out.println(node);
+	}
+	
+	void display()
+	{
+		Node p;
+		if(head == null)
+		{
+			System.out.println("[]");
+			return;
+		}
+		
+		p = head;
+		System.out.print("[");
+		while(p!= null)
+		{
+			System.out.print(p.data+" ");
+			p = p.next;
+		}
+		System.out.println("]");
+	}
+}

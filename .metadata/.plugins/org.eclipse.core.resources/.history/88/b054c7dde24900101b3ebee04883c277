@@ -1,0 +1,22 @@
+package com.bansal.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bansal.bindings.Product;
+
+@RestController
+public class ProductController {
+
+	@GetMapping(
+			value="/product",
+			produces="application/json")
+	public ResponseEntity<Product> getProduct(){
+		Product p = new Product(1,"Mouse",2000.00);
+		return new ResponseEntity<Product>(p, HttpStatus.OK);
+		
+		
+	}
+}

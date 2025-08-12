@@ -1,0 +1,58 @@
+package linked.list;
+
+class Node{
+	int data;
+	Node next;
+	public Node(int data) {
+		this.data=data;
+	}
+}
+public class CircularLinkedList {
+
+	Node head;
+	public CircularLinkedList() {
+		this.head=null;
+	}
+	
+	public static void main(String[] args) {
+		CircularLinkedList cl = new CircularLinkedList();
+		cl.addFirst(10);
+		cl.addFirst(20);
+		cl.addFirst(30);
+		cl.addLast(7);
+		cl.print();
+	}
+	
+	void addFirst(int data) {
+		Node node = new Node(data);
+		if(head == null) {
+			head = node;
+			return;
+		}
+		node.next=head;
+		head=node;
+	}
+	
+	void addLast(int data) {
+		if(head==null) {
+			System.out.println("List is empty. we cannot add element");
+			return;
+		}
+		Node p=head;
+		while(p.next != null) {
+			Node node=new Node(data);
+			node.next=p;
+			System.out.println(node.data);
+			p=node;
+			System.out.println(p);
+			p=p.next;
+		}
+		
+	}
+	
+	void print() {
+		for (Node p=head;p!=null;p=p.next) {
+			System.out.print("["+p.data+"]"+"-->");
+		}
+	}
+}

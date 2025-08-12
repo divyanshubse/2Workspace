@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Quotes List</title>
+	<style>
+		table {
+			width: 80%;
+			margin: 20px auto;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			padding: 10px;
+			border: 1px solid #ccc;
+		}
+
+		th {
+			background-color: #f2f2f2;
+		}
+	</style>
+</head>
+
+<body>
+	<h2 style="text-align:center;">Quotes List</h2>
+	<table>
+		<tr>
+			<th>Id</th>
+			<th>Quote</th>
+			<th>Author</th>
+		</tr>
+		<tr th:each="q : ${quotes}">
+			<td th:text="${q.id}">1</td>
+			<td th:text="${q.quote}">Sample quote</td>
+			<td th:text="${q.author}">Author Name</td>
+		</tr>
+	</table>
+</body>
+
+</html>

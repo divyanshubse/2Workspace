@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: 18_Data_Jpa_OTM
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/crudapp
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
